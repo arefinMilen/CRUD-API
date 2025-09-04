@@ -1,16 +1,27 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const Product = require('./models/product.model.js');
 const app = express();
 
-
+app.use(express.json());
 
 app.get('/', (req, res) => {
    res.send("Hi Node API this is Arefin from bangladesh 2.0");
 
 });
 
+app.post('/api/products', async (req, res) => {
+    try{
+        console.log('received data:', req.body); // Log incoming data
+        const product = await Product.create(req.body);
+        res.status(200).json(product);
+    } catch (error) {
+        console.log('Error details:', error); // Log detailed error
+        res.status(500).json({message: error.message});
+    }
+});
 
-mongoose.connect("mongodb+srv://arefin-milen:KOB5TjPTGOJCtJWH@backenddb.awprjpv.mongodb.net/CRUD API?retryWrites=true&w=majority&appName=backendDB")
+mongoose.connect("mongodb+srv://arefin-milen:KOB5TjPTGOJCtJWH@backenddb.awprjpv.mongodb.net/CRUD-API?retryWrites=true&w=majority&appName=backendDB")
 .then(() => {
     console.log("Connected to database !");
     app.listen(3000, () => {
