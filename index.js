@@ -59,6 +59,20 @@ app.put('/api/product/:id', async (req, res) => {
     }
 });
 
+//delete a product
+app.delete('/api/product/:id', async (req, res) => {
+    try {
+        const {id} = req.params;
+        const product = await Product.findByIdAndDelete(id);
+        if (!product){
+            return res.status(404).json({message: "cannot found any product"});
+        } 
+        res.status(200).json({message: "product deleted successfully"});
+    } catch (error) {
+        res.status(500).json({message:error.message});
+    }
+});
+
 mongoose.connect("mongodb+srv://arefin-milen:KOB5TjPTGOJCtJWH@backenddb.awprjpv.mongodb.net/CRUD-API?retryWrites=true&w=majority&appName=backendDB")
 .then(() => {
     console.log("Connected to database !");
